@@ -7,11 +7,26 @@ cd todo
 
 ### 2. Install dependencies
 
-**Backend:**
+**Backend setup:**
 
 ```bash
 cd backend
+npm config delete proxy
+npm config delete https-proxy
 npm install
+```
+
+**Create a .env file inside backend folder**
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+**Run the backend**
+```bash
+
+node server.js
 ```
 
 **Frontend:**
@@ -19,37 +34,12 @@ npm install
 ```bash
 cd ../frontend
 npm install
+npm start
 ```
 
 ---
 
-### 3. Setup Environment Variables
 
-Create a `.env` file in the `backend` folder with the following variables:
-
-```env
-PORT=5000
-MONGO_URI=<your_mongodb_connection_string>
-JWT_SECRET=<your_jwt_secret>
-```
-
----
-
-### 4. Run the Application
-
-**Start backend server:**
-
-```bash
-cd backend
-npm start
-```
-
-**Start frontend server:**
-
-```bash
-cd ../frontend
-npm start
-```
 
 The frontend runs on `http://localhost:3000` and communicates with the backend on `http://localhost:5000`.
 
